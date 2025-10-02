@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RABITOS ALEGRES</title>
+  <style>
+    /* Fuente futurista */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1a1a2e, #16213e);
+      background-size: 400% 400%;
+      animation: fondoAnimado 12s infinite alternate;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado */
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Partículas */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,255,255,0.3) 2px, transparent 3px);
+      background-size: 50px 50px;
+      animation: moverParticulas 15s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moverParticulas {
+      from { transform: translate(0,0); }
+      to { transform: translate(-50px,-50px); }
+    }
+
+    /* Pantalla de carga */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      z-index: 1000;
+      animation: fadeOut 2s ease 2s forwards;
+    }
+
+    #splash h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff00ff, #00ffff, #ff9900, #00ff00);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textoAnimado 3s infinite linear;
+    }
+
+    @keyframes textoAnimado {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Encabezado */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    header h2 {
+      font-size: 1.8rem;
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+    }
+
+    .whatsapp {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 0 8px #00ff00);
+      transition: transform 0.3s;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.2);
+    }
+
+    /* Contenido principal */
+    .contenido {
+      text-align: center;
+      padding: 5rem 2rem;
+      animation: aparecer 2s ease;
+      flex: 1;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contenido h3 {
+      font-size: 2.5rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+      margin-bottom: 1rem;
+    }
+
+    .contenido p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Imagen flotante */
+    .img-futurista {
+      width: 150px;
+      margin: 2rem auto;
+      display: block;
+      filter: drop-shadow(0 0 20px #00ffff);
+      animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Botón futurista */
+    .btn-futurista {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      color: #fff;
+      text-decoration: none;
+      border: 2px solid #00ffff;
+      border-radius: 30px;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .btn-futurista::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,255,255,0.6), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-futurista:hover::before {
+      left: 100%;
+    }
+
+    .btn-futurista:hover {
+      color: #00ffff;
+      box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+    }
+
+    /* Navbar abajo */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #00ffff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #00ffff;
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff00ff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contenido h3 { font-size: 2rem; }
+      .contenido p { font-size: 1rem; }
+      nav { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="splash">
+    <h1>RABITOS ALEGRES</h1>
+  </div>
+
+  <!-- Encabezado -->
+  <header>
+    <h2>Veterinaria Rabitos Alegres</h2>
+    <a href="https://wa.me/521234567890" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="whatsapp" alt="WhatsApp">
+    </a>
+  </header>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <h3>Bienvenido al Veterinaria Alegres</h3>
+    <p>
+      Cuidamos de tus mascotas con la mejor tecnología y un estilo único.  
+      Explora nuestros servicios, revisa las preguntas frecuentes o contáctanos desde las pestañas de abajo.
+    </p>
+
+    <!-- Imagen futurista flotante -->
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Mascota futurista" class="img-futurista">
+
+    <!-- Botón futurista -->
+    <a href="Contacto.html" class="btn-futurista">Agendar Cita</a>
+  </div>
+
+  <!-- Navbar abajo -->
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="Servicios.html">Servicios</a>
+    <a href="Preguntas-ia.html">Preguntas IA</a>
+  </nav>
+
+  <!-- Script para mostrar splash solo al abrir -->
+  <script>
+    if (sessionStorage.getItem("splashMostrado")) {
+      document.getElementById("splash").style.display = "none";
+    } else {
+      sessionStorage.setItem("splashMostrado", "true");
+    }
+  </script>
+</body>
+</html>

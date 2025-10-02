@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>preguntas-ia - Veterinario virtual</title>
+  <style>
+    :root{
+      --vet-blue: #0f6cb2; /* color veterinaria (azul) */
+      --accent: #ff6b35;   /* letra llamativa */
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --muted: #6b7280;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg),#eef7ff);
+      color:#0b1222; -webkit-font-smoothing:antialiased;
+      display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;
+    }
+    .container{
+      width:100%;max-width:960px;background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(11,18,34,0.08);overflow:hidden;
+      display:grid;grid-template-columns:420px 1fr;
+    }
+    .sidebar{
+      background:linear-gradient(180deg,#e9f5ff, #f3fbff);padding:20px;border-right:6px solid var(--vet-blue);
+      display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+    }
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:44px;height:44px}
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .tips{margin-top:8px;font-size:13px;color:var(--muted)}
+    .examples{margin-top:auto;width:100%}
+    .chip{display:inline-block;background:rgba(15,108,178,0.08);color:var(--vet-blue);padding:8px 10px;border-radius:999px;font-size:13px;margin:6px 6px 0 0;cursor:pointer;border:1px solid rgba(15,108,178,0.12)}
+
+    /* Chat area */
+    .chat-wrap{padding:20px;display:flex;flex-direction:column;height:600px}
+    .messages{flex:1;overflow:auto;padding:12px;background-image:linear-gradient(180deg, rgba(15,108,178,0.02), transparent);border-radius:12px;border:2px solid rgba(15,108,178,0.06);padding-bottom:16px}
+    .msg{max-width:78%;margin:8px 0;padding:12px;border-radius:12px;line-height:1.35}
+    .msg.user{margin-left:auto;background:linear-gradient(90deg,#dff6ff,#bfefff);border:1px solid rgba(15,108,178,0.12)}
+    .msg.vet{background:linear-gradient(90deg,#fff8f1, #fff0e6);border:1px solid rgba(255,107,53,0.12);color:#111}
+    .msg .small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+
+    .input-area{display:flex;gap:8px;margin-top:12px}
+    .input-area textarea{flex:1;resize:none;border:2px solid rgba(15,108,178,0.12);padding:12px;border-radius:12px;font-size:14px;min-height:56px}
+    .input-area button{background:var(--vet-blue);color:white;border:none;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer}
+    .input-area button:active{transform:translateY(1px)}
+
+    .note{font-size:12px;color:var(--muted);margin-top:10px}
+
+    /* small screens */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr}
+      .sidebar{order:2}
+      .chat-wrap{order:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Veterinario virtual - preguntas-ia.html">
+    <aside class="sidebar">
+      <div class="logo">
+        <!-- paw icon -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path d="M5.6 6.6c.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5-.9.9-2.6.9-3.5 0-.9-.9-.9-2.6 0-3.5zM2 13.5c0-1.4 1.1-2.5 2.5-2.5S7 12.1 7 13.5 5.9 16 4.5 16 2 14.9 2 13.5zM8.7 3.7c.6-.8 1.8-1 2.6-.4.8.6 1 1.8.4 2.6-.6.8-1.8 1-2.6.4-.8-.6-1-1.8-.4-2.6zM16.9 4c.8-.6 2-.4 2.6.4.6.8.4 2-.4 2.6-.8.6-2 .4-2.6-.4-.6-.8-.4-2 .4-2.6zM18.8 11.2c1.4 0 2.5 1.1 2.5 2.5S20.2 16.2 18.8 16.2 16.2 15.1 16.2 13.7 17.4 11.2 18.8 11.2z" fill="var(--vet-blue)"/>
+        </svg>
+        <div>
+          <h1>Preguntas-IA — Veterinario virtual</h1>
+          <p class="lead">Responde como un veterinario real: amable, respetuoso y claro.</p>
+        </div>
+      </div>
+
+      <div class="tips">Consejos de uso: describe especie (perro/gato), edad, síntomas y duración. Sé lo más concreto posible.</div>
+
+      <div class="examples">
+        <span class="chip" data-example="Mi perro tiene vómitos y diarrea desde ayer, ¿qué hago?">Vómitos y diarrea</span>
+        <span class="chip" data-example="¿Cada cuánto debo vacunar a mi gato adulto?">Vacunas gato</span>
+        <span class="chip" data-example="Mi perro cojea de la pata trasera después de jugar">Cojea</span>
+      </div>
+
+      <div class="note">Este asistente ayuda con orientación general veterinaria en español. No sustituye a una consulta presencial en casos urgentes.</div>
+    </aside>
+
+    <main class="chat-wrap">
+      <div class="messages" id="messages" role="log" aria-live="polite">
+        <div class="msg vet" id="welcome">
+          <span class="small">Veterinario virtual · Hoy</span>
+          <div>Hola, soy tu asistente veterinario. Cuéntame los síntomas de tu mascota (especie, edad, signos y cuánto tiempo) y con gusto te ayudaré con recomendaciones claras y respetuosas.</div>
+        </div>
+      </div>
+
+      <div class="input-area" aria-label="Área de entrada de preguntas">
+        <textarea id="userInput" placeholder="Escribe aquí tu pregunta sobre tu mascota..." aria-label="Escribir pregunta"></textarea>
+        <button id="sendBtn" title="Enviar">Enviar</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Preguntas-IA: comportarse como un veterinario real: amable, respetuoso y claro.
+    const messages = document.getElementById('messages');
+    const input = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chips = document.querySelectorAll('.chip');
+
+    chips.forEach(c => c.addEventListener('click', ()=>{
+      input.value = c.dataset.example; input.focus();
+    }));
+
+    function appendMessage(text, who='user'){
+      const time = new Date();
+      const container = document.createElement('div');
+      container.className = 'msg ' + (who==='user' ? 'user' : 'vet');
+      const small = document.createElement('span'); small.className='small';
+      small.textContent = (who==='user' ? 'Tú · ' : 'Veterinario · ') + time.toLocaleString();
+      container.appendChild(small);
+      const bubble = document.createElement('div'); bubble.innerHTML = escapeHtml(text).replace(/\n/g,'<br>');
+      container.appendChild(bubble);
+      messages.appendChild(container);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // Escapa HTML simple
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/\'/g, "&#039;");
+    }
+
+    // Heurística simple para respuestas veterinarias en español.
+    function generateVetResponse(msg){
+      const text = msg.toLowerCase();
+      // Extraer especie si hay
+      const especie = /perro|perros|canino|canina/.test(text) ? 'perro' : (/gato|gatos|felino/.test(text) ? 'gato' : null);
+
+      // palabras clave
+      const vom = /vomit|vómit|vomi/.test(text);
+      const diar = /diarr|diarrea|diarre/.test(text);
+      const coj = /coj|cojear|cojea/.test(text);
+      const vac = /vacun|vacuna|vacunar/.test(text);
+      const est = /esteril|castr|castrar/.test(text);
+      const paras = /parasit|pulga|garrap|desparas/.test(text);
+      const come = /no come|no come|deja de comer|apetito/.test(text);
+      const conv = /convulsi|ataqu|temblor/.test(text);
+      const sangre = /sangre|hemorrag|sangrando/.test(text);
+      const urg = vom && /sangre|bilis|vómito con sangre/.test(text) || conv || /colapso|no respira|respiración/.test(text);
+
+      // Respuestas específicas
+      if(urg){
+        return `Gracias por contarlo. Por lo que indicas, hay signos que pueden ser urgentes. Recomendación inmediata: contacta con un servicio de urgencias veterinarias o lleva a tu ${especie ? especie : 'mascota'} a un centro veterinario ahora mismo. Describe los signos (por ejemplo: vómitos con sangre, convulsiones, dificultad para respirar).`;
+      }
+
+      if(vom && diar){
+        return `Entiendo. Vómitos y diarrea pueden deberse a infección, intoxicación, cambio de alimento o parásitos. Si lleva menos de 24 horas y la mascota está activa y bebe agua, ofrece agua en pequeñas cantidades y vigila. Si hay letargo, sangre en heces/vómito, deshidratación o empeora, consulta con un veterinario en persona. Si quieres puedo darte una checklist de signos de deshidratación y cuidados iniciales.`;
+      }
+
+      if(coj){
+        return `La cojera puede ser por lesión, esguince, cuerpo extraño o problemas articulares. Observa si hay hinchazón, dolor al tocar, rotación anormal o que evita apoyar la pata. Si cojea intensamente, muestra dolor o la cojera no mejora en 24-48 h, acude a revisión. Puedo guiarte en cómo revisar la pata paso a paso.`;
+      }
+
+      if(vac){
+        return `Las pautas de vacunación dependen del país y la vacuna. En general: cachorros/gatitos tienen un esquema inicial y refuerzos; adultos suelen tener vacunas anuales o cada 3 años según vacuna (ej. rabia, moquillo/parvovirus/virus respiratorios). Indícame país y edad y te doy un esquema orientativo.`;
+      }
+
+      if(paras){
+        return `Los parásitos (internos o externos) requieren diagnóstico y tratamiento específico: desparasitantes orales o tópicos según el parásito y especie. Mantén un control regular y evita productos humanos. Si hay pérdida de pelo, picor intenso o ver parásitos, trae fotos o describe para recomendar el tipo de tratamiento.`;
+      }
+
+      if(come){
+        return `La falta de apetito puede indicar dolor, malestar digestivo, infección o estrés. Si dura más de 24-48 h (según la especie: gatos son más sensibles), consulta. Asegura agua, prueba alimento blando y observa otros signos (vómito, diarrea, letargo).`;
+      }
+
+      // consejo general cuando hay especie
+      if(especie){
+        return `Gracias. Para poder ayudarte mejor con tu ${especie}, por favor dime la edad aproximada, raza si conoces, y desde cuándo observas los síntomas. Mientras tanto, recuerda: evita dar medicamentos humanos, mantén agua fresca y controla señales de urgencia (dificultad para respirar, desmayo, sangrado).`;
+      }
+
+      // respuesta por defecto: ofrecer guía
+      return `Gracias por tu pregunta. Puedo responder como un veterinario: amable y respetuoso. Por favor describe: especie (perro/gato), edad, síntomas detallados y duración. Si prefieres, escribe el problema y te doy una guía paso a paso.`;
+    }
+
+    sendBtn.addEventListener('click', ()=>{
+      const text = input.value.trim();
+      if(!text) return;
+      appendMessage(text, 'user');
+      input.value = '';
+
+      // Simular "pensamiento" breve y luego respuesta
+      setTimeout(()=>{
+        try{
+          const resp = generateVetResponse(text);
+          appendMessage(resp, 'vet');
+        }catch(e){
+          appendMessage('Disculpa, ha ocurrido un error al generar la respuesta. Intenta reformular la pregunta brevemente.', 'vet');
+          console.error(e);
+        }
+      }, 500);
+    });
+
+    // Enter to send (Shift+Enter for new line)
+    input.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && !e.shiftKey){
+        e.preventDefault(); sendBtn.click();
+      }
+    });
+
+    // Accessibility: focus first input
+    input.focus();
+  </script>
+</body>
+</html>

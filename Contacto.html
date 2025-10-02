@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Rabitos Alegres</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(120deg, #a8edea, #fed6e3);
+      background-size: 400% 400%;
+      animation: gradientAnim 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes gradientAnim {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .contact-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .contact-container h2 {
+      margin-bottom: 20px;
+      color: #00695c;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #00695c;
+      outline: none;
+      transform: scale(1.02);
+    }
+
+    button {
+      background: #00695c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #004d40;
+      transform: scale(1.05);
+    }
+
+    .notification {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contact-container">
+    <h2>Contáctanos</h2>
+    <form id="contactForm">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="tel" id="telefono" placeholder="Tu número de teléfono" required>
+      <button type="submit">Enviar</button>
+      <div class="notification" id="notification">✅ Tu mensaje fue enviado con éxito.</div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const notification = document.getElementById('notification');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Simulación de envío (frontend)
+      notification.style.display = 'block';
+
+      // Aquí puedes conectar a un backend (Node.js, PHP, Python, etc.)
+      // Ejemplo con fetch hacia tu servidor:
+      /*
+      fetch('/enviar-contacto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: document.getElementById('nombre').value,
+          telefono: document.getElementById('telefono').value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        notification.innerText = "✅ Mensaje enviado al dueño por WhatsApp/SMS";
+        notification.style.display = "block";
+      });
+      */
+    });
+  </script>
+
+</body>
+</html>

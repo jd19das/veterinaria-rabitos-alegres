@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios Veterinarios</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #004080;
+    }
+    .contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 5px solid transparent;
+      background-clip: padding-box, border-box;
+      background-origin: border-box;
+      background-image: 
+        linear-gradient(#fff, #fff), 
+        linear-gradient(135deg, #1e90ff, #00c6ff, #0072ff);
+    }
+    .card h2 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      color: #0066cc;
+      text-align: center;
+    }
+    /* Acordeón */
+    .accordion {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .accordion li {
+      margin-bottom: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cce0ff;
+    }
+    .accordion button {
+      width: 100%;
+      padding: 12px;
+      background: #e6f0ff;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      color: #004080;
+      transition: background 0.3s;
+    }
+    .accordion button:hover {
+      background: #cce0ff;
+    }
+    .accordion .content {
+      display: none;
+      padding: 10px 15px;
+      background: #f9fcff;
+      color: #333;
+      font-size: 0.95em;
+    }
+    .accordion .content.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🐾 Nuestros Servicios</h1>
+
+  <div class="contenedor">
+    <!-- Ciudad -->
+    <div class="card">
+      <h2>🏙 Tipos de Mascotas (Ciudad)</h2>
+      <ul class="accordion">
+        <li>
+          <button onclick="toggleContent(this)">Consultas generales</button>
+          <div class="content">Revisiones de salud cuando la mascota se enferma.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Vacunación</button>
+          <div class="content">Incluye la antirrábica (obligatoria en Bolivia) y otras vacunas básicas.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Desparasitación</button>
+          <div class="content">Interna (lombrices) y externa (pulgas, garrapatas).</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Esterilización y castración</button>
+          <div class="content">Campañas de control poblacional.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Atención de emergencias</button>
+          <div class="content">Accidentes, heridas, intoxicaciones.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Tratamientos de piel y pelaje</button>
+          <div class="content">Hongos, sarna, alergias.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Cirugías comunes</button>
+          <div class="content">Tumores, fracturas, cesáreas.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Certificados de salud y viajes</button>
+          <div class="content">Requisito para movilizar mascotas entre departamentos o al exterior.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Campo -->
+    <div class="card">
+      <h2>🌾 Tipos de Animales de Granja (Campo)</h2>
+      <ul class="accordion">
+        <li>
+          <button onclick="toggleContent(this)">Campañas de vacunación</button>
+          <div class="content">Fiebre aftosa, brucelosis, carbunco, entre otras.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Control reproductivo</button>
+          <div class="content">Diagnóstico de gestación, inseminación artificial.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Atención de partos y cesáreas</button>
+          <div class="content">En bovinos u ovinos.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Sanidad preventiva</button>
+          <div class="content">Desparasitación de rebaños, control de plagas.</div>
+        </li>
+        <li>
+          <button onclick="toggleContent(this)">Asesoramiento en producción</button>
+          <div class="content">Mejorar carne, leche o huevos.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function toggleContent(button) {
+      const content = button.nextElementSibling;
+      content.classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>

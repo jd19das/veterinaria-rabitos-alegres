@@ -1,0 +1,22 @@
+{
+  "name": "webpage-tabs-project",
+  "version": "1.0.0",
+  "description": "A simple webpage with tabs for Services, AI Questions, and Contact.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src"
+  },
+  "keywords": [
+    "web",
+    "tabs",
+    "services",
+    "AI",
+    "contact"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
